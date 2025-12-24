@@ -55,11 +55,14 @@ const ServiceCard = ({ theme }) => {
           </span>
 
           <h2
-            className={`mt-6 text-3xl md:text-4xl font-bold ${
+            className={`mt-6 text-3xl md:text-5xl font-bold ${
               theme ? "text-gray-100" : "text-gray-900"
             }`}
           >
-            Comprehensive IT Services
+            Comprehensive IT{" "}
+            <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+              Services
+            </span>{" "}
           </h2>
 
           <p
@@ -77,9 +80,20 @@ const ServiceCard = ({ theme }) => {
           {services.map((service, index) => (
             <div
               key={index}
-              className={`group ${
+              // className={``}
+              className={`group
+              // } p-8 rounded-2xl shadow-lg hover:shadow-2xl  ${
                 theme ? "bg-[#0b1220]" : "bg-white"
-              } p-8 rounded-2xl shadow-lg hover:shadow-2xl transition`}
+              } overflow-hidden border transition-all duration-500 ease-out
+                hover:-translate-y-2
+                hover:shadow-[0_0_40px_rgba(59,130,246,0.75)]
+                hover:ring-1 hover:ring-blue-500/50
+                ${
+                  theme
+                    ? "bg-[#0e141f] border-white/10"
+                    : "bg-white border-gray-200"
+                }
+              `}
             >
               {/* Icon */}
               <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition group-hover:bg-blue-600 group-hover:text-white">

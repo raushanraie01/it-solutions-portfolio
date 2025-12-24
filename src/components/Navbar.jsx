@@ -15,18 +15,33 @@ function Navbar({ theme, setTheme }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* LOGO */}
+<<<<<<< HEAD
           
           <div className="flex items-center">
             <div className="w-10 h-10 bg-linear-to-br from-blue-600 to-blue-800 rounded-lg flex items-center justify-center">
               <span className="text-white font-bold text-xl">DLS</span>
+=======
+          <div
+            className="flex items-center cursor-pointer"
+            onClick={() => navigateToSection("hero")}
+          >
+            <div className="w-50 h-50  rounded-lg flex items-center justify-center">
+              {/* <span className="text-white font-bold text-xl">DLS</span> */}
+              <img
+                src="https://res.cloudinary.com/dqawto0z4/image/upload/v1766478114/logo_webp_pgjpqr.webp"
+                alt=""
+                // height="150px"
+                // width="150px"
+              />
+>>>>>>> 0ed2ed8faecc89ba7750d86e2bdf059eb849b183
             </div>
-            <span
+            {/* <span
               className={`ml-3 font-bold text-xl ${
                 theme ? "text-gray-100" : "text-black"
-              }`}
+              } bg-gradient-to-r from-blue-600 via-blue-700 to-blue-600 bg-clip-text text-transparent`}
             >
               DhiLabs Solutions
-            </span>
+            </span> */}
           </div>
 
           {/* Desktop Navigation */}
@@ -76,7 +91,7 @@ function Navbar({ theme, setTheme }) {
               )}
             </Button>
 
-            <Button naviagate={navigateToSection}>Get a Quote</Button>
+            <Button navigate={navigateToSection}>Get a Quote</Button>
           </div>
 
           {/* Mobile Hamburger */}
@@ -95,14 +110,15 @@ function Navbar({ theme, setTheme }) {
         <div
           className={`md:hidden ${
             theme ? "bg-gray-900" : "bg-white"
-          } shadow-lg`}
+          } shadow-lg ${theme ? "text-white" : "text-balck"}  `}
         >
-          <div className="flex flex-col gap-4 px-6 py-6">
+          <div className="flex flex-col gap-4 px-6 py-6 ">
             <button
               onClick={() => {
                 navigateToSection("hero");
                 setOpen(false);
               }}
+              className="hover:font-bold "
             >
               Home
             </button>
@@ -112,6 +128,7 @@ function Navbar({ theme, setTheme }) {
                 navigateToSection("services");
                 setOpen(false);
               }}
+              className="hover:font-bold "
             >
               Services
             </button>
@@ -121,6 +138,7 @@ function Navbar({ theme, setTheme }) {
                 navigateToSection("solutions");
                 setOpen(false);
               }}
+              className="hover:font-bold "
             >
               Solutions
             </button>
@@ -130,15 +148,17 @@ function Navbar({ theme, setTheme }) {
                 navigateToSection("aboutUs");
                 setOpen(false);
               }}
+              className="hover:font-bold "
             >
               About
             </button>
+            <div className="flex justify-around">
+              <Button aria-label="Toggle theme" addTheme={setTheme}>
+                {!theme ? <Sun /> : <Moon />}
+              </Button>
 
-            <Button aria-label="Toggle theme" addTheme={setTheme}>
-              {!theme ? <Sun /> : <Moon />}
-            </Button>
-
-            <Button naviagate={navigateToSection}>Get a Quote</Button>
+              <Button navigate={navigateToSection}>Get a Quote</Button>
+            </div>
           </div>
         </div>
       )}

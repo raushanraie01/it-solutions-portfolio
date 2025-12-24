@@ -17,11 +17,14 @@ const SolutionCard = ({ theme }) => {
             </span>
 
             <h1
-              className={`text-4xl md:text-5xl font-bold mb-6 ${
+              className={`text-4xl md:text-6xl font-bold mb-6 ${
                 theme ? "text-white" : "text-gray-900"
               }`}
             >
-              Custom Platform Development
+              Custom Platform{" "}
+              <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-800 bg-clip-text text-transparent">
+                Development
+              </span>{" "}
             </h1>
 
             <p

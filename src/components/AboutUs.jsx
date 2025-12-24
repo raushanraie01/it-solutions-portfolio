@@ -12,7 +12,12 @@ const AboutUs = ({ theme }) => {
           <img
             src="https://res.cloudinary.com/dqawto0z4/image/upload/v1765647330/Collaborating_in_a_modern_workspace_fmxjrs.png" // replace with your image path
             alt="Team working together"
-            className="w-full h-full object-cover"
+            className="w-full object-cover
+            mt-12  h-full  rounded-2xl shadow-lg transition-all duration-500 ease-out
+                hover:-translate-y-2
+                hover:shadow-[0_0_40px_rgba(59,130,246,0.8)]
+                hover:ring-1 hover:ring-blue-500/50
+            "
           />
         </div>
 
@@ -29,7 +34,9 @@ const AboutUs = ({ theme }) => {
               theme ? "text-white" : "text-gray-900"
             } leading-tight mb-6`}
           >
-            Dhilabs Solutions Since 2025
+            <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-800 bg-clip-text text-transparent">
+              Dhilabs Solutions
+            </span>{" "}
           </h2>
 
           {/* Description */}
@@ -38,10 +45,11 @@ const AboutUs = ({ theme }) => {
               theme ? "text-gray-400" : "text-gray-700"
             } mb-6 leading-relaxed`}
           >
-            TechSolutions is a leading IT services company dedicated to helping
-            businesses thrive in the digital age. With a team of experienced
-            developers, designers, and strategists, we deliver innovative
-            solutions that drive real business results.
+            Dhilabs Solutions is a newly established IT services company
+            committed to helping businesses grow in the digital era. With a
+            skilled team of developers, designers, and technology enthusiasts,
+            we deliver innovative and practical solutions that create real
+            business impact.
           </p>
 
           <p

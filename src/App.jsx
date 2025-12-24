@@ -9,6 +9,8 @@ import AdditionBenefits from "./components/AdditionBenefits";
 import AboutUs from "./components/AboutUs";
 import OurProcess from "./components/OurProcess";
 import ContactSection from "./components/ContactSection";
+import TechnologyStack from "./components/TechnologyStack";
+import LeadershipSection from "./components/LeadershipSection.jsx";
 function App() {
   const [theme, setTheme] = useState(false);
 
@@ -28,10 +30,12 @@ function App() {
       <Navbar theme={theme} setTheme={setTheme} />
       <HeroSection theme={theme} />
       <ServiceCard theme={theme} />
+      <TechnologyStack theme={theme} />
       <AdditionBenefits theme={theme} />
       <SolutionCard theme={theme} />
       <AboutUs theme={theme} />
       <OurProcess theme={theme} />
+      <LeadershipSection theme={theme} />
       <ContactSection theme={theme} />
       <Footer />
     </div>

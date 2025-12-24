@@ -1,0 +1,50 @@
+@keyframes floatSlow {
+
+     0%,
+     100% {
+          transform: translateY(0px);
+     }
+
+     50% {
+          transform: translateY(-40px);
+     }
+}
+
+@keyframes floatMedium {
+
+     0%,
+     100% {
+          transform: translateY(0px);
+     }
+
+     50% {
+          transform: translateY(-25px);
+     }
+}
+
+@keyframes floatFast {
+
+     0%,
+     100% {
+          transform: translateY(0px);
+     }
+
+     50% {
+          transform: translateY(-15px);
+     }
+}
+
+
+@keyframes flow {
+     0% {
+          transform: translateX(-100%);
+     }
+
+     100% {
+          transform: translateX(100%);
+     }
+}
+
+.animate-flow {
+     animation: flow 1.8s linear infinite;
+}

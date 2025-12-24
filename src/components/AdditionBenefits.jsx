@@ -1,106 +1,84 @@
-import React from "react";
+import { Zap, CheckCircle, Users, DollarSign } from "lucide-react";
 
-const AdditionBenefits = ({ theme }) => {
+export default function WhyChooseEarlyZen({ theme = true }) {
+  const features = [
+    {
+      title: "Fast Project Turnaround",
+      desc: "Quick delivery timelines without sacrificing design quality or performance.",
+      icon: Zap,
+      gradient: "from-indigo-500 to-purple-600",
+    },
+    {
+      title: "Design & Development Expertise",
+      desc: "Years of experience crafting modern, scalable, and user-focused websites.",
+      icon: CheckCircle,
+      gradient: "from-green-500 to-emerald-600",
+    },
+    {
+      title: "Website Maintenance & Support",
+      desc: "Continuous support, updates, and maintenance to keep your website running smoothly.",
+      icon: Users,
+      gradient: "from-orange-500 to-red-500",
+    },
+    {
+      title: "Affordable & Transparent Pricing",
+      desc: "High-quality website solutions with clear pricing and no hidden costs.",
+      icon: DollarSign,
+      gradient: "from-cyan-500 to-teal-600",
+    },
+  ];
+
   return (
-    <section className={`${theme ? "bg-[#030712]" : "bg-white"} py-10`}>
-      <div className="max-w-7xl mx-auto px-6">
-        <div
-          className={`${
-            theme ? "bg-gray-500" : "bg-blue-50"
-          } rounded-3xl p-10 lg:p-16 grid gap-10 lg:grid-cols-2 items-center`}
-        >
-          {/* Left Content */}
-          <div>
-            <h2
-              className={`text-3xl md:text-4xl font-bold ${
-                theme ? "text-white" : "text-gray-900"
-              }`}
-            >
-              Why Choose Our Services?
+    <section className={`${theme ? "bg-black" : "bg-white"} py-24 px-6 pd-6`}>
+      <div className="max-w-7xl mx-auto">
+        {/* Glass Container */}
+        <div className="rounded-3xl bg-gradient-to-br from-[#1e293b] to-[#0b1220] border border-white/10 px-10 py-16 shadow-xl">
+          {/* Header */}
+          <div className="text-center max-w-3xl mx-auto mb-20">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-white">
+              Why Choose{" "}
+              <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+                Dhilabs Solutions?
+              </span>
             </h2>
 
-            <p
-              className={`mt-4 ${
-                theme ? "text-gray-300" : "text-gray-600"
-              } max-w-lg`}
-            >
-              We combine technical excellence with business understanding to
-              deliver solutions that truly make a difference.
+            <p className="mt-6 text-gray-400 text-lg leading-relaxed">
+              We combine technical expertise with business insight to deliver
+              solutions that drive real results.
             </p>
-
-            {/* Features */}
-            <div className="mt-8 space-y-6">
-              {/* Item 1 */}
-              <div className="flex items-start gap-4">
-                <div className="flex items-center justify-center w-8 h-8 rounded-full border-2 border-blue-600 text-blue-600 font-semibold">
-                  ✓
-                </div>
-                <div>
-                  <h4 className="font-semibold text-gray-900">
-                    Experienced Team
-                  </h4>
-                  <p
-                    className={` text-sm mt-1 ${
-                      theme ? "text-gray-300" : "text-gray-600"
-                    }`}
-                  >
-                    Expert developers with 10+ years average experience
-                  </p>
-                </div>
-              </div>
-
-              {/* Item 2 */}
-              <div className="flex items-start gap-4">
-                <div className="flex items-center justify-center w-8 h-8 rounded-full border-2 border-blue-600 text-blue-600 font-semibold">
-                  ✓
-                </div>
-                <div>
-                  <h4 className="font-semibold text-gray-900">
-                    Agile Methodology
-                  </h4>
-                  <p
-                    className={` text-sm mt-1 ${
-                      theme ? "text-gray-300" : "text-gray-600"
-                    }`}
-                  >
-                    Fast iterations and continuous delivery
-                  </p>
-                </div>
-              </div>
-
-              {/* Item 3 */}
-              <div className="flex items-start gap-4">
-                <div className="flex items-center justify-center w-8 h-8 rounded-full border-2 border-blue-600 text-blue-600 font-semibold">
-                  ✓
-                </div>
-                <div>
-                  <h4 className="font-semibold text-gray-900">
-                    Cost-Effective
-                  </h4>
-                  <p
-                    className={`text-sm mt-1 ${
-                      theme ? "text-gray-300" : "text-gray-600"
-                    }`}
-                  >
-                    Transparent pricing with no hidden costs
-                  </p>
-                </div>
-              </div>
-            </div>
           </div>
 
-          {/* Right Image */}
-          <div>
-            <img
-              src="https://res.cloudinary.com/dqawto0z4/image/upload/v1765622656/codeimage_gmc7l1.jpg "
-              alt="Why choose us"
-              className="w-full h-80 object-cover rounded-2xl shadow-lg"
-            />
+          {/* Features */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
+            {features.map((item, index) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={index}
+                  className="group flex flex-col items-center text-center transition-all duration-300 hover:-translate-y-2"
+                >
+                  {/* Icon */}
+                  <div
+                    className={`mb-6 w-16 h-16 rounded-2xl flex items-center justify-center text-white bg-gradient-to-br ${item.gradient} shadow-lg group-hover:scale-110 transition-transform duration-300`}
+                  >
+                    <Icon size={26} />
+                  </div>
+
+                  {/* Title */}
+                  <h3 className="text-xl font-semibold text-white mb-3">
+                    {item.title}
+                  </h3>
+
+                  {/* Description */}
+                  <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
+                    {item.desc}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
     </section>
   );
-};
-
-export default AdditionBenefits;
+}

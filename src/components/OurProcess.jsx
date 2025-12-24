@@ -1,3 +1,5 @@
+import "../App.css";
+
 const steps = [
   {
     id: 1,
@@ -32,11 +34,13 @@ export default function OurProcess({ theme }) {
         {/* Header */}
         <div className="text-center mb-16">
           <h2
-            className={`text-4xl font-bold ${
+            className={`text-6xl font-bold ${
               theme ? "text-white" : "text-gray-900"
             }`}
           >
-            Our Process
+            <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-800 bg-clip-text text-transparent">
+              Our Process
+            </span>{" "}
           </h2>
           <p className={`mt-4 ${theme ? "text-gray-400" : "text-gray-600"}`}>
             We follow a proven methodology to ensure successful project delivery
@@ -45,12 +49,21 @@ export default function OurProcess({ theme }) {
         </div>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {steps.map((step) => (
+        <div className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 ">
+          {steps.map((step, index) => (
             <div
               key={step.id}
-              className="rounded-2xl border border-blue-100 bg-blue-50/40 p-8 hover:shadow-lg transition"
+              className={`group relative rounded-2xl border p-8 transition-all duration-300
+      ${theme ? "bg-slate-900 border-slate-800" : "bg-white border-gray-200"}
+      hover:-translate-y-2 hover:shadow-blue-600/60 shadow-lg`}
             >
+              {/* ANIMATED CONNECTOR (Desktop only, except last) */}
+              {index !== steps.length - 1 && (
+                <div className="hidden lg:block absolute top-1/2 right-[-2.5rem] w-10 h-[3px] overflow-hidden rounded-full bg-slate-700">
+                  <span className="absolute inset-0 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 animate-flow" />
+                </div>
+              )}
+
               {/* Step Number */}
               <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-blue-600 text-white text-lg font-semibold mb-6">
                 {step.id}
@@ -58,17 +71,17 @@ export default function OurProcess({ theme }) {
 
               {/* Title */}
               <h3
-                className={`text-xl font-semibold ${
+                className={`text-xl font-semibold mb-3 ${
                   theme ? "text-white" : "text-gray-900"
-                } mb-3`}
+                }`}
               >
                 {step.title}
               </h3>
 
               {/* Description */}
               <p
-                className={`text-gray-600 text-sm leading-relaxed ${
-                  theme ? "text-gray-900" : "text-gray-600"
+                className={`text-sm leading-relaxed ${
+                  theme ? "text-gray-400" : "text-gray-600"
                 }`}
               >
                 {step.description}
