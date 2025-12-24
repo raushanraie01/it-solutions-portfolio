@@ -12,6 +12,7 @@ function Footer({ theme }) {
   return (
     <footer className="bg-linear-to-r from-[#030712] to-[#0e1a2f] text-gray-300">
       <div className="max-w-7xl mx-auto px-6 py-16 grid gap-12 md:grid-cols-5">
+        
         {/* Brand Section */}
         <div className="md:col-span-1">
           <div className="flex items-center gap-3 mb-4">
@@ -64,7 +65,7 @@ function Footer({ theme }) {
         {/* Founders */}
         <div>
           <h3 className="text-xl font-semibold text-white mb-4">Founders</h3>
-          <ul className="space-y-3 text-gray-400">
+          <ul className="space-y-3 text-gray-300">
             <li className="hover:text-white transition cursor-default">
               Raushan Kumar
             </li>
@@ -79,7 +80,7 @@ function Footer({ theme }) {
             </li>
           </ul>
         </div>
-
+       
         {/* Contact */}
         <div>
           <h3 className="text-xl font-semibold text-white mb-4">Contact Us</h3>
