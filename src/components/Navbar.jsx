@@ -15,25 +15,10 @@ function Navbar({ theme, setTheme }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* LOGO */}
-<<<<<<< HEAD
           
           <div className="flex items-center">
             <div className="w-10 h-10 bg-linear-to-br from-blue-600 to-blue-800 rounded-lg flex items-center justify-center">
               <span className="text-white font-bold text-xl">DLS</span>
-=======
-          <div
-            className="flex items-center cursor-pointer"
-            onClick={() => navigateToSection("hero")}
-          >
-            <div className="w-50 h-50  rounded-lg flex items-center justify-center">
-              {/* <span className="text-white font-bold text-xl">DLS</span> */}
-              <img
-                src="https://res.cloudinary.com/dqawto0z4/image/upload/v1766478114/logo_webp_pgjpqr.webp"
-                alt=""
-                // height="150px"
-                // width="150px"
-              />
->>>>>>> 0ed2ed8faecc89ba7750d86e2bdf059eb849b183
             </div>
             {/* <span
               className={`ml-3 font-bold text-xl ${
