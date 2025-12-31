@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useContext } from "react";
+import ThemeContext from "../store/theme";
 
 const stacks = [
   {
@@ -45,7 +46,8 @@ const stacks = [
   },
 ];
 
-export default function TechnologyStack({ theme }) {
+export default function TechnologyStack() {
+  const { theme } = useContext(ThemeContext);
   return (
     <section
       className={`${

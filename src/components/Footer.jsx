@@ -5,22 +5,23 @@ import {
   FaPhoneAlt,
   FaEnvelope,
 } from "react-icons/fa";
+import { useContext } from "react";
+import ThemeContext from "../store/theme";
 import { navigateToSection } from "../assets/data";
-function Footer({ theme }) {
+function Footer() {
+  const { theme } = useContext(ThemeContext);
   return (
     <footer className="bg-linear-to-r from-[#030712] to-[#0e1a2f] text-gray-300">
-      <div className="max-w-7xl mx-auto px-6 py-16 grid gap-12 md:grid-cols-5">
+      <div className="max-w-7xl mx-auto px-6 py-16 grid gap-12 md:grid-cols-4">
         {/* Brand Section */}
         <div className="md:col-span-1">
           <div className="flex items-center gap-3 mb-4">
             <div className="bg-blue-600 text-white font-bold px-3 py-2 rounded-lg">
               DLS
             </div>
-            <h2 className="text-2xl font-semibold text-white">
-              Dhilabs Solutions{" "}
-            </h2>
+            <h2 className="text-2xl font-semibold ">Dhilabs Solutions </h2>
           </div>
-                         
+
           <p className="text-gray-400 leading-relaxed mb-6">
             Transforming businesses through innovative Dhilabs Solutions and
             cutting-edge technology.
@@ -29,7 +30,7 @@ function Footer({ theme }) {
 
         {/* Quick Links */}
         <div>
-          <h3 className="text-xl font-semibold text-white mb-4">Quick Links</h3>
+          <h3 className="text-xl font-semibolde mb-4">Quick Links</h3>
           <ul className="space-y-3">
             <li
               className="hover:text-white cursor-pointer"
@@ -60,7 +61,7 @@ function Footer({ theme }) {
 
         {/* Services */}
         <div>
-          <h3 className="text-xl font-semibold text-white mb-4">Services</h3>
+          <h3 className="text-xl font-semibold  mb-4">Services</h3>
           <ul className="space-y-3">
             <li>Web Development</li>
             {/* <li>E-commerce Solutions</li> */}
@@ -93,7 +94,7 @@ function Footer({ theme }) {
 
         {/* Contact */}
         <div>
-          <h3 className="text-xl font-semibold text-white mb-4">Contact Us</h3>
+          <h3 className="text-xl font-semibold  mb-4">Contact Us</h3>
           <div className="space-y-4">
             <div className="flex items-start gap-3">
               <FaMapMarkerAlt className="text-blue-500 mt-1" />
@@ -114,7 +115,7 @@ function Footer({ theme }) {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-gray-700 text-center py-6 text-gray-400">
+      <div className="border-t border-gray-700 text-center py-6 ">
         © 2025 Dhilabs Solutions. All rights reserved.
       </div>
     </footer>

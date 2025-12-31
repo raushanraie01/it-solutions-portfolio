@@ -11,9 +11,8 @@ import OurProcess from "./components/OurProcess";
 import ContactSection from "./components/ContactSection";
 import TechnologyStack from "./components/TechnologyStack";
 import LeadershipSection from "./components/LeadershipSection.jsx";
+import ThemeProvider from "./components/ThemeProvider.jsx";
 function App() {
-  const [theme, setTheme] = useState(false);
-
   useEffect(() => {
     const hash = window.location.hash.replace("#", "");
     if (hash) {
@@ -27,17 +26,19 @@ function App() {
 
   return (
     <div>
-      <Navbar theme={theme} setTheme={setTheme} />
-      <HeroSection theme={theme} />
-      <ServiceCard theme={theme} />
-      <TechnologyStack theme={theme} />
-      <AdditionBenefits theme={theme} />
-      <SolutionCard theme={theme} />
-      <AboutUs theme={theme} />
-      <OurProcess theme={theme} />
-      <LeadershipSection theme={theme} />
-      <ContactSection theme={theme} />
-      <Footer />
+      <ThemeProvider>
+        <Navbar />
+        <HeroSection />
+        <ServiceCard />
+        <TechnologyStack />
+        <AdditionBenefits />
+        <SolutionCard />
+        <AboutUs />
+        <OurProcess />
+        <LeadershipSection />
+        <ContactSection />
+        <Footer />
+      </ThemeProvider>
     </div>
   );
 }

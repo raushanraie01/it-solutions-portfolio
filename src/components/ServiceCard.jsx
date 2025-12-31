@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext } from "react";
 import {
   Code2,
   Bug,
@@ -7,7 +7,7 @@ import {
   Palette,
   Headphones,
 } from "lucide-react";
-
+import ThemeContext from "../store/theme";
 const services = [
   {
     icon: <Code2 size={28} />,
@@ -41,7 +41,8 @@ const services = [
   },
 ];
 
-const ServiceCard = ({ theme }) => {
+const ServiceCard = () => {
+  const { theme } = useContext(ThemeContext);
   return (
     <section
       id="services"

@@ -1,16 +1,18 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Zap, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { navigateToSection } from "../assets/data";
+import ThemeContext from "../store/theme";
 
-const HeroSection = ({ theme }) => {
+const HeroSection = () => {
+  const { theme } = useContext(ThemeContext);
   return (
     <section
       id="hero"
       className={`mt-6 min-h-screen flex items-center relative overflow-hidden ${
         theme
-          ? "bg-gradient-to-br from-[#070E1B] via-[#0A1628] to-[#0D1B35]"
-          : "bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50"
+          ? "bg-linear-to-br from-[#070E1B] via-[#0A1628] to-[#0D1B35]"
+          : "bg-linear-to-br from-blue-50 via-indigo-50 to-purple-50"
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
@@ -43,7 +45,7 @@ const HeroSection = ({ theme }) => {
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             Transform Your <br />
-            <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
               Business
             </span>{" "}
             with <br />
@@ -51,7 +53,7 @@ const HeroSection = ({ theme }) => {
               Cutting-Edge
             </span>
             <br />
-            <span className="bg-gradient-to-r from-violet-600 via-blue-600 to-blue-800 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-violet-600 via-blue-600 to-blue-800 bg-clip-text text-transparent">
               Technology
             </span>{" "}
           </motion.h1>
@@ -114,14 +116,13 @@ const HeroSection = ({ theme }) => {
         >
           {/* Glow */}
           <motion.div
-            className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-500 blur-3xl opacity-20 rounded-3xl"
+            className="absolute inset-0 bg-linear-to-r from-blue-500 to-purple-500 blur-3xl opacity-20 rounded-3xl"
             animate={{ scale: [1, 1.1, 1] }}
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
           />
 
           <motion.img
             src="https://res.cloudinary.com/dqawto0z4/image/upload/v1766478151/hero_webp_dgl1yh.webp"
-            // src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.techtraininghq.com%2Fwp-content%2Fuploads%2F2024%2F01%2FThe-Rising-Role-of-Technology-for-Small-and-Mid-Sized-Businesses.jpg&f=1&nofb=1&ipt=cc76e7ce9bb749f15930f06c3136c4cb9a0d52e072cb14c431baa44758ddd3a1"
             alt="Hero"
             className="relative w-full h-auto object-cover rounded-3xl shadow-2xl border border-blue-500/20"
             whileHover={{

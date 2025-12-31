@@ -1,16 +1,17 @@
 import LeaderCard from "./LeaderCard";
 import leaders from "../assets/leaders";
-
-export default function LeadershipSection({ theme }) {
+import { useContext } from "react";
+import ThemeContext from "../store/theme";
+export default function LeadershipSection() {
+  const { theme } = useContext(ThemeContext);
   return (
     <section className={`py-24 px-6 ${theme ? "bg-[#030712]" : "bg-gray-50"}`}>
       <div className="max-w-7xl mx-auto">
         {/* Badge */}
         <div className="flex justify-center mb-6">
           <span
-            className={`px-5 py-2 rounded-full ${
-              theme ? "bg-white/10" : "bg-black"
-            }   text-sm ${theme ? "text-gray-300" : "text-black"} `}
+            className={`px-5 py-2 rounded-full  bg-blue-100 text-blue-600
+                text-sm`}
           >
             Our Leadership
           </span>
@@ -23,7 +24,7 @@ export default function LeadershipSection({ theme }) {
           }`}
         >
           Visionary{" "}
-          <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+          <span className="bg-linear-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
             Leadership at Dhilabs
           </span>
         </h2>

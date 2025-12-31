@@ -1,8 +1,10 @@
-import React from "react";
+import React, { useContext } from "react";
+import ThemeContext from "../store/theme";
 
-function Button({ addTheme, children, navigate }) {
+function Button({ children, navigate }) {
+  const { toggleTheme } = useContext(ThemeContext);
   function handleClick() {
-    if (addTheme) addTheme((prev) => (prev === false ? true : false));
+    if (!navigate) toggleTheme();
   }
   return (
     <div>

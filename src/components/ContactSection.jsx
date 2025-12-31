@@ -1,16 +1,11 @@
 import { Mail, Phone, MapPin, Clock } from "lucide-react";
-// import React, { useState } from "react";
+import React, { useContext } from "react";
+import ThemeContext from "../store/theme.js";
 import { sendEmail } from "../utils/sendEmail.js";
 import { FaInstagram, FaLinkedinIn, FaGithub } from "react-icons/fa";
 
-export default function ContactSection({ theme }) {
-  // const [formData, setFormData] = useState({
-  //   fullName: "",
-  //   email: "",
-  //   companyName: "",
-  //   projectDetails: "",
-  // });
-
+export default function ContactSection() {
+  const { theme } = useContext(ThemeContext);
   const handleSubmitForm = async (e) => {
     e.preventDefault();
 
@@ -49,13 +44,12 @@ export default function ContactSection({ theme }) {
   return (
     <section
       id="contact"
-      className={`min-h-screen ${
-        theme ? " bg-black" : "bg-white"
-      } py-24 px-6 flex flex-col items-center`}
+      className={`min-h-screen ${theme ? "bg-black" : "bg-white"}
+       py-24 px-6 flex flex-col items-center`}
     >
       {/* ================= TOP INTRO ================= */}
       <div className="w-full text-center mb-20">
-        <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#1e293b] text-gray-300 text-sm mb-8">
+        <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full  bg-blue-100 text-blue-600 text-sm mb-8">
           <span className="w-2 h-2 bg-green-400 rounded-full"></span>
           Get In Touch
         </div>
@@ -81,7 +75,7 @@ export default function ContactSection({ theme }) {
       {/* ================= BOTTOM FLEX ROW ================= */}
       <div className="max-w-7xl w-full flex flex-col lg:flex-row gap-14">
         {/* LEFT : FORM */}
-        <div className="bg-gradient-to-br from-[#0f172a] to-[#020617] rounded-3xl p-10 shadow-2xl">
+        <div className="bg-linear-to-br from-[#0f172a] to-[#020617] rounded-3xl p-10 shadow-2xl">
           <h2 className="text-3xl font-bold text-white mb-3">
             Start Your Project
           </h2>
@@ -175,22 +169,6 @@ export default function ContactSection({ theme }) {
               <p className="text-gray-400 mt-1">+91 6207058960</p>
             </div>
           </div>
-
-          {/* Visit */}
-          {/* <div className="bg-linear-to-r from-[#2e1065] to-[#020617] rounded-2xl p-8 flex items-center gap-5 border border-purple-600/40"> */}
-          {/* <div className="w-12 h-12 rounded-xl bg-purple-600 flex items-center justify-center text-white">
-              <MapPin />
-            </div> */}
-          {/* <div>
-              <h4 className="text-white font-semibold"> Us</h4>
-              <p className="text-gray-400 text-sm">Schedule an appointment</p>
-              <p className="text-purple-400 mt-1">
-                Noida
-                <br />
-                U.P, India
-              </p>
-            </div> */}
-          {/* </div> */}
 
           {/* Quick Response */}
           <div className="bg-linear-to-br from-[#0f172a] to-[#020617] rounded-3xl p-10 text-center mt-6">

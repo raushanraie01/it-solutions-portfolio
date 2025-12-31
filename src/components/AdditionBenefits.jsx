@@ -1,6 +1,9 @@
 import { Zap, CheckCircle, Users, DollarSign } from "lucide-react";
+import { useContext } from "react";
+import ThemeContext from "../store/theme";
 
-export default function WhyChooseEarlyZen({ theme = true }) {
+export default function WhyChooseEarlyZen() {
+  const { theme } = useContext(ThemeContext);
   const features = [
     {
       title: "Fast Project Turnaround",

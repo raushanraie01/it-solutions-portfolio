@@ -1,4 +1,6 @@
 import "../App.css";
+import React, { useContext } from "react";
+import ThemeContext from "../store/theme";
 
 const steps = [
   {
@@ -27,7 +29,8 @@ const steps = [
   },
 ];
 
-export default function OurProcess({ theme }) {
+export default function OurProcess() {
+  const { theme } = useContext(ThemeContext);
   return (
     <section className={`${theme ? "bg-[#030712]" : "bg-white"} py-20 px-6`}>
       <div className="max-w-7xl mx-auto">

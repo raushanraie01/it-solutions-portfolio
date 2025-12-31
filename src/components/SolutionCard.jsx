@@ -1,8 +1,10 @@
-import React from "react";
+import React, { useContext } from "react";
+import ThemeContext from "../store/theme";
 import { ArrowRight } from "lucide-react";
 import { solutions } from "../assets/data";
 
-const SolutionCard = ({ theme }) => {
+const SolutionCard = () => {
+  const { theme } = useContext(ThemeContext);
   return (
     <section
       id="solutions"

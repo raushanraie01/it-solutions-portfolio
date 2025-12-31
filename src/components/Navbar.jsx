@@ -1,10 +1,12 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import Button from "./Button";
 import { Sun, Moon, Menu, X } from "lucide-react";
 import { navigateToSection } from "../assets/data";
+import ThemeContext from "../store/theme";
 
-function Navbar({ theme, setTheme }) {
-  const [open, setOpen] = useState(false); // ⭐ added
+function Navbar() {
+  const [open, setOpen] = useState(false);
+  const { theme } = useContext(ThemeContext);
 
   return (
     <nav
@@ -20,13 +22,6 @@ function Navbar({ theme, setTheme }) {
             <div className="w-10 h-10 bg-linear-to-br from-blue-600 to-blue-800 rounded-lg flex items-center justify-center">
               <span className="text-white font-bold text-xl">DLS</span>
             </div>
-            {/* <span
-              className={`ml-3 font-bold text-xl ${
-                theme ? "text-gray-100" : "text-black"
-              } bg-gradient-to-r from-blue-600 via-blue-700 to-blue-600 bg-clip-text text-transparent`}
-            >
-              DhiLabs Solutions
-            </span> */}
           </div>
 
           {/* Desktop Navigation */}
@@ -68,7 +63,7 @@ function Navbar({ theme, setTheme }) {
             </button>
 
             {/* Theme Toggle */}
-            <Button aria-label="Toggle theme" addTheme={setTheme}>
+            <Button aria-label="Toggle theme">
               {!theme ? (
                 <Sun className="h-5 w-5" />
               ) : (
