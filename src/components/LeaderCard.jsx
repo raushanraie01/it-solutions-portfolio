@@ -1,111 +1,89 @@
-import { FaLinkedinIn, FaTwitter, FaGithub } from "react-icons/fa";
-import { useState } from "react";
+import { FaLinkedinIn, FaGithub } from "react-icons/fa";
 
-export default function LeaderCard({ leader, theme }) {
+export default function LeaderCard({ leader }) {
   const { name, role, description, image, socials } = leader;
-  const [hover, setHover] = useState(false);
+
+  const hasLinkedIn = socials?.linkedin && socials.linkedin !== "#";
+  const hasGitHub = socials?.github && socials.github !== "#";
 
   return (
-    <div
-      style={{
-        background: theme ? "#0b1220" : "#ffffff",
-        borderRadius: "24px",
-        padding: "32px",
-        textAlign: "center",
-        border: theme ? "1px solid rgba(255,255,255,0.1)" : "1px solid #e5e7eb",
-        transition: "transform 0.4s ease, box-shadow 0.4s ease",
-        transform: hover ? "translateY(-8px)" : "none",
-        boxShadow: hover ? "0 0 40px rgba(99,102,241,0.35)" : "none",
-      }}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-    >
-      {/* Avatar */}
-      <div
-        style={{ display: "flex", justifyContent: "center", marginBottom: 24 }}
-      >
-        <div
-          style={{
-            width: 144,
-            height: 144,
-            borderRadius: "50%",
-            padding: 4,
-            background: "linear-gradient(135deg, #8b5cf6, #6366f1, #ec4899)",
-          }}
-        >
-          <img
-            src={image}
-            alt={name}
-            onError={(e) => {
-              e.target.src =
-                "https://ui-avatars.com/api/?name=" +
-                encodeURIComponent(name) +
-                "&background=7c3aed&color=fff&size=256";
-            }}
-            style={{
-              width: "100%",
-              height: "100%",
-              borderRadius: "50%",
-              // objectFit: "cover",
-              // objectPosition: "center",
-              background: "#fff",
-              transition: "transform 0.5s ease",
-              transform: hover ? "scale(1.1)" : "scale(1)",
-            }}
-          />
+    <div className="group bg-[var(--surface)] hover:bg-[var(--surface-hover)] p-8 text-center transition-colors duration-200 flex flex-col justify-between">
+      <div>
+        {/* Avatar */}
+        <div className="flex justify-center mb-6">
+          <div className="w-32 h-32 rounded-full p-1 border border-[var(--border-strong)] group-hover:border-[var(--accent-border)] bg-[var(--surface-elevated)] transition-colors duration-200">
+            <img
+              src={image}
+              alt={name}
+              onError={(e) => {
+                e.currentTarget.src =
+                  "https://ui-avatars.com/api/?name=" +
+                  encodeURIComponent(name) +
+                  "&background=f5a641&color=0b0d11&size=256";
+              }}
+              className="w-full h-full rounded-full object-cover object-top bg-[var(--surface-elevated)] transition-transform duration-300 group-hover:scale-105"
+            />
+          </div>
         </div>
+
+        {/* Role Tag */}
+        <span className="inline-block font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-1 rounded border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)] mb-3">
+          {role}
+        </span>
+
+        {/* Name */}
+        <h3 className="font-display text-lg font-semibold tracking-[-0.015em] text-[var(--text)]">
+          {name}
+        </h3>
+
+        {/* Description */}
+        <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+          {description}
+        </p>
       </div>
 
-      {/* Name */}
-      <h3
-        style={{
-          fontSize: 20,
-          fontWeight: 600,
-          color: theme ? "#ffffff" : "#111827",
-        }}
-      >
-        {name}
-      </h3>
-
-      {/* Role */}
-      <p style={{ fontSize: 14, color: "#8b5cf6", marginTop: 4 }}>{role}</p>
-
-      {/* Description */}
-      <p
-        style={{
-          marginTop: 16,
-          fontSize: 14,
-          lineHeight: 1.6,
-          color: theme ? "#9ca3af" : "#4b5563",
-        }}
-      >
-        {description}
-      </p>
-
       {/* Socials */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "center ",
-          gap: 16,
-          marginTop: 24,
-        }}
-      >
-        {socials?.linkedin && <FaLinkedinIn style={iconStyle(theme)} />}
-        {/* {socials?.twitter && <FaTwitter style={iconStyle(theme)} />} */}
-        {socials?.github && <FaGithub style={iconStyle(theme)} />}
+      <div className="flex justify-center gap-2.5 mt-7 pt-5 border-t border-[var(--border)]">
+        {socials?.linkedin &&
+          (hasLinkedIn ? (
+            <a
+              href={socials.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${name} on LinkedIn`}
+              className="w-9 h-9 rounded-md border border-[var(--border-strong)] bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--accent)] hover:border-[var(--accent-border)] transition-colors"
+            >
+              <FaLinkedinIn size={14} />
+            </a>
+          ) : (
+            <span
+              aria-label={`${name} LinkedIn`}
+              className="w-9 h-9 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-muted)] opacity-60"
+            >
+              <FaLinkedinIn size={14} />
+            </span>
+          ))}
+
+        {socials?.github &&
+          (hasGitHub ? (
+            <a
+              href={socials.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${name} on GitHub`}
+              className="w-9 h-9 rounded-md border border-[var(--border-strong)] bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--accent)] hover:border-[var(--accent-border)] transition-colors"
+            >
+              <FaGithub size={14} />
+            </a>
+          ) : (
+            <span
+              aria-label={`${name} GitHub`}
+              className="w-9 h-9 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-muted)] opacity-60"
+            >
+              <FaGithub size={14} />
+            </span>
+          ))}
       </div>
     </div>
   );
 }
-
-/* Icon style helper */
-const iconStyle = (theme) => ({
-  width: 32,
-  height: 32,
-  padding: 8,
-  borderRadius: 8,
-  background: theme ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.05)",
-  cursor: "pointer",
-  transition: "all 0.3s ease",
-});

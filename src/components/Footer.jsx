@@ -1,36 +1,31 @@
-import {
-  FaLinkedinIn,
-  FaInstagram,
-  FaMapMarkerAlt,
-  FaPhoneAlt,
-  FaEnvelope,
-} from "react-icons/fa";
-import { useContext } from "react";
-import ThemeContext from "../store/theme";
+import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope } from "react-icons/fa";
 import { navigateToSection } from "../assets/data";
+
 function Footer() {
-  const { theme } = useContext(ThemeContext);
   return (
-    <footer
-      className={`${theme ? "bg-[#030712]" : "bg-gray-200"} ${
-        theme ? "text-gray-300" : "text-black"
-      } `}
-    >
-      <div className="max-w-7xl mx-auto px-6 py-16 grid gap-12 md:grid-cols-4">
+    <footer className="bg-[var(--bg-topbar)] text-[var(--text-secondary)]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid gap-12 md:grid-cols-4">
         {/* Brand Section */}
         <div className="md:col-span-1">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="bg-gray-200 text-white font-bold px-1 py-2 rounded-lg">
+          <div className="flex items-center gap-2.5 mb-4">
+            <span className="w-9 h-9 rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] flex items-center justify-center overflow-hidden shrink-0">
               <img
                 src="https://res.cloudinary.com/dqawto0z4/image/upload/v1767691631/logo_crop_vjfjnf.png"
                 alt="Dhilabs Logo"
-                className="w-10 h-10 object-contain rounded-md"
+                className="w-7 h-7 object-contain"
               />
+            </span>
+            <div>
+              <h2 className="font-display text-lg font-bold tracking-tight text-[var(--text)] leading-none">
+                Dhilabs Solutions
+              </h2>
+              <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                / engineering & it
+              </span>
             </div>
-            <h2 className="text-2xl font-semibold ">Dhilabs Solutions </h2>
           </div>
 
-          <p className=" leading-relaxed mb-6">
+          <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
             Transforming businesses through innovative Dhilabs Solutions and
             cutting-edge technology.
           </p>
@@ -38,41 +33,52 @@ function Footer() {
 
         {/* Quick Links */}
         <div>
-          <h3 className="text-xl font-semibolde mb-4">Quick Links</h3>
-          <ul className="space-y-3">
-            <li
-              className="hover:text-gray-500 cursor-pointer"
-              onClick={() => navigateToSection("hero")}
-            >
-              Home
+          <h3 className="font-mono text-xs uppercase tracking-[0.12em] text-[var(--accent)] mb-5">
+            Quick Links
+          </h3>
+          <ul className="space-y-3 text-sm">
+            <li>
+              <button
+                className="hover:text-[var(--text)] transition-colors cursor-pointer"
+                onClick={() => navigateToSection("hero")}
+              >
+                Home
+              </button>
             </li>
-            <li
-              className="hover:text-gray-500 cursor-pointer"
-              onClick={() => navigateToSection("services")}
-            >
-              Services
+            <li>
+              <button
+                className="hover:text-[var(--text)] transition-colors cursor-pointer"
+                onClick={() => navigateToSection("services")}
+              >
+                Services
+              </button>
             </li>
-            <li
-              className="hover:text-gray-500 cursor-pointer"
-              onClick={() => navigateToSection("solutions")}
-            >
-              Solutions
+            <li>
+              <button
+                className="hover:text-[var(--text)] transition-colors cursor-pointer"
+                onClick={() => navigateToSection("solutions")}
+              >
+                Solutions
+              </button>
             </li>
-            <li
-              className="hover:text-gray-500 over:text-white cursor-pointer"
-              onClick={() => navigateToSection("aboutUs")}
-            >
-              About Us
+            <li>
+              <button
+                className="hover:text-[var(--text)] transition-colors cursor-pointer"
+                onClick={() => navigateToSection("aboutUs")}
+              >
+                About Us
+              </button>
             </li>
           </ul>
         </div>
 
         {/* Services */}
         <div>
-          <h3 className="text-xl font-semibold  mb-4">Services</h3>
-          <ul className="space-y-3">
+          <h3 className="font-mono text-xs uppercase tracking-[0.12em] text-[var(--accent)] mb-5">
+            Services
+          </h3>
+          <ul className="space-y-3 text-sm">
             <li>Web Development</li>
-            {/* <li>E-commerce Solutions</li> */}
             <li>Debugging & Maintenance</li>
             <li>Digital Marketing</li>
             <li>UI/UX Design</li>
@@ -81,33 +87,46 @@ function Footer() {
           </ul>
         </div>
 
-        {/* Founders */}
-
         {/* Contact */}
         <div>
-          <h3 className="text-xl font-semibold  mb-4">Contact Us</h3>
-          <div className="space-y-4">
+          <h3 className="font-mono text-xs uppercase tracking-[0.12em] text-[var(--accent)] mb-5">
+            Contact Us
+          </h3>
+          <div className="space-y-4 text-sm">
             <div className="flex items-start gap-3">
-              <FaMapMarkerAlt className="text-blue-500 mt-1" />
+              <FaMapMarkerAlt className="text-[var(--accent)] mt-1 shrink-0" />
               <p>Operating remotely across India.</p>
             </div>
 
             <div className="flex items-center gap-3">
-              <FaPhoneAlt className="text-blue-500" />
-              <p>+91 6205013565 , 6207058960</p>
+              <FaPhoneAlt className="text-[var(--accent)] shrink-0" />
+              <p className="font-mono text-xs">+91 6205013565 , 6207058960</p>
             </div>
 
             <div className="flex items-center gap-3">
-              <FaEnvelope className="text-blue-500" />
-              <p>dhilabs82@gmail.com</p>
+              <FaEnvelope className="text-[var(--accent)] shrink-0" />
+              <a
+                href="mailto:dhilabs82@gmail.com"
+                className="font-mono text-xs hover:text-[var(--text)] transition-colors"
+              >
+                dhilabs82@gmail.com
+              </a>
             </div>
           </div>
         </div>
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-gray-700 text-center py-6 ">
-        © {new Date().getFullYear()} Dhilabs Solutions. All rights reserved.
+      <div className="border-t border-[var(--border)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-[var(--text-muted)]">
+          <span>
+            © {new Date().getFullYear()} Dhilabs Solutions. All rights reserved.
+          </span>
+          <span className="flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--status)]" />
+            all systems operational
+          </span>
+        </div>
       </div>
     </footer>
   );

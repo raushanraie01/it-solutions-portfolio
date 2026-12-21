@@ -1,28 +1,31 @@
 import "../App.css";
-import React, { useContext } from "react";
-import ThemeContext from "../store/theme";
+import React from "react";
 
 const steps = [
   {
     id: 1,
+    code: "01",
     title: "Discovery",
     description:
       "Understanding your business goals, challenges, and requirements.",
   },
   {
     id: 2,
+    code: "02",
     title: "Planning",
     description:
       "Creating a detailed roadmap with clear milestones and deliverables.",
   },
   {
     id: 3,
+    code: "03",
     title: "Development",
     description:
       "Building your solution with agile methodologies and best practices.",
   },
   {
     id: 4,
+    code: "04",
     title: "Launch & Support",
     description:
       "Deploying your solution and providing ongoing maintenance and support.",
@@ -30,63 +33,57 @@ const steps = [
 ];
 
 export default function OurProcess() {
-  const { theme } = useContext(ThemeContext);
   return (
-    <section className={`${theme ? "bg-[#030712]" : "bg-white"} py-20 px-6`}>
-      <div className="max-w-7xl mx-auto">
+    <section className="bg-[var(--bg)] border-b border-[var(--border)] py-20 md:py-28">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-16">
-          <h2
-            className={`text-6xl font-bold ${
-              theme ? "text-white" : "text-gray-900"
-            }`}
-          >
-            <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-800 bg-clip-text text-transparent">
-              Our Process
-            </span>{" "}
+        <div className="max-w-2xl mb-14">
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent)] mb-4">
+            § 07 · Workflow
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.03em] text-[var(--text)] leading-tight">
+            Our <span className="text-[var(--accent)]">Process</span>
           </h2>
-          <p className={`mt-4 ${theme ? "text-gray-400" : "text-gray-600"}`}>
+          <p className="mt-4 text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
             We follow a proven methodology to ensure successful project delivery
             every time.
           </p>
         </div>
 
         {/* Cards */}
-        <div className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 ">
+        <div className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {steps.map((step, index) => (
             <div
               key={step.id}
-              className={`group relative rounded-2xl border p-8 transition-all duration-300
-      ${theme ? "bg-slate-900 border-slate-800" : "bg-white border-gray-200"}
-      hover:-translate-y-2 hover:shadow-blue-600/60 shadow-lg`}
+              className="group relative rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] hover:border-[var(--accent-border)] p-8 transition-colors duration-200"
             >
-              {/* ANIMATED CONNECTOR (Desktop only, except last) */}
+              {/* Animated Connector (Desktop only) */}
               {index !== steps.length - 1 && (
-                <div className="hidden lg:block absolute top-1/2 right-[-2.5rem] w-10 h-[3px] overflow-hidden rounded-full bg-slate-700">
-                  <span className="absolute inset-0 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 animate-flow" />
+                <div
+                  className="hidden lg:block absolute top-1/2 -right-6 w-6 h-px overflow-hidden bg-[var(--border-strong)]"
+                  aria-hidden="true"
+                >
+                  <span className="absolute inset-0 bg-[var(--accent)] animate-flow" />
                 </div>
               )}
 
               {/* Step Number */}
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-blue-600 text-white text-lg font-semibold mb-6">
-                {step.id}
+              <div className="flex items-center justify-between mb-9">
+                <div className="w-11 h-11 flex items-center justify-center rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)] font-mono text-sm font-semibold group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-ink)] transition-colors duration-200">
+                  {step.code}
+                </div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+                  phase {step.id}/4
+                </span>
               </div>
 
               {/* Title */}
-              <h3
-                className={`text-xl font-semibold mb-3 ${
-                  theme ? "text-white" : "text-gray-900"
-                }`}
-              >
+              <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-[var(--text)] mb-3">
                 {step.title}
               </h3>
 
               {/* Description */}
-              <p
-                className={`text-sm leading-relaxed ${
-                  theme ? "text-gray-400" : "text-gray-600"
-                }`}
-              >
+              <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
                 {step.description}
               </p>
             </div>

@@ -1,10 +1,9 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
 import ServiceCard from "./components/ServiceCard";
 import SolutionCard from "./components/SolutionCard";
 import Footer from "./components/Footer";
-
 import AdditionBenefits from "./components/AdditionBenefits";
 import AboutUs from "./components/AboutUs";
 import OurProcess from "./components/OurProcess";
@@ -13,6 +12,7 @@ import TechnologyStack from "./components/TechnologyStack";
 import LeadershipSection from "./components/LeadershipSection.jsx";
 import ThemeProvider from "./components/ThemeProvider.jsx";
 import Testimonials from "./components/Testimonials.jsx";
+
 function App() {
   useEffect(() => {
     const hash = window.location.hash.replace("#", "");
@@ -26,22 +26,25 @@ function App() {
   }, []);
 
   return (
-    <div>
-      <ThemeProvider>
+    <ThemeProvider>
+      <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
         <Navbar />
-        <HeroSection />
-        <ServiceCard />
-        <TechnologyStack />
-        <AdditionBenefits />
-        <SolutionCard />
-        <Testimonials theme="white" />
-        <AboutUs />
-        <OurProcess />
-        <LeadershipSection />
-        <ContactSection />
+        <main>
+          <HeroSection />
+          <ServiceCard />
+          <TechnologyStack />
+          <AdditionBenefits />
+          <SolutionCard />
+          <Testimonials />
+          <AboutUs />
+          <OurProcess />
+          <LeadershipSection />
+          <ContactSection />
+        </main>
         <Footer />
-      </ThemeProvider>
-    </div>
+      </div>
+    </ThemeProvider>
   );
 }
+
 export default App;

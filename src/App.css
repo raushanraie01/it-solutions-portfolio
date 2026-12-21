@@ -1,50 +1,75 @@
 @keyframes floatSlow {
-
-     0%,
-     100% {
-          transform: translateY(0px);
-     }
-
-     50% {
-          transform: translateY(-40px);
-     }
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-40px);
+  }
 }
 
 @keyframes floatMedium {
-
-     0%,
-     100% {
-          transform: translateY(0px);
-     }
-
-     50% {
-          transform: translateY(-25px);
-     }
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-25px);
+  }
 }
 
 @keyframes floatFast {
-
-     0%,
-     100% {
-          transform: translateY(0px);
-     }
-
-     50% {
-          transform: translateY(-15px);
-     }
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
 }
 
-
 @keyframes flow {
-     0% {
-          transform: translateX(-100%);
-     }
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
 
-     100% {
-          transform: translateX(100%);
-     }
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55);
+  }
+  50% {
+    opacity: 0.75;
+    box-shadow: 0 0 0 5px rgba(74, 222, 128, 0);
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .animate-flow {
-     animation: flow 1.8s linear infinite;
+  animation: flow 2.2s linear infinite;
+}
+
+.animate-pulse-dot {
+  animation: pulseDot 2.4s ease-in-out infinite;
+}
+
+.animate-orbit-slow {
+  animation: orbitSpin 28s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitSpin 42s linear infinite reverse;
 }

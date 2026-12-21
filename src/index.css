@@ -1,1 +1,105 @@
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #0b0d11;
+  --color-surface: #101318;
+  --color-surface-hover: #141820;
+  --color-surface-elevated: #171c24;
+  --color-line: #1f242e;
+  --color-amber-brand: #f5a641;
+  --color-amber-hover: #ffb657;
+  --color-status: #4ade80;
+}
+
+:root,
+[data-theme="dark"] {
+  --bg: #0b0d11;
+  --bg-topbar: #090b0e;
+  --bg-nav: rgba(11, 13, 17, 0.88);
+  --surface: #101318;
+  --surface-hover: #141820;
+  --surface-elevated: #161b23;
+  --border: #1f242e;
+  --border-strong: #2b3240;
+  --text: #eef0f3;
+  --text-secondary: #949ba6;
+  --text-muted: #666e7b;
+  --accent: #f5a641;
+  --accent-hover: #ffb657;
+  --accent-ink: #0b0d11;
+  --accent-soft: rgba(245, 166, 65, 0.1);
+  --accent-border: rgba(245, 166, 65, 0.35);
+  --status: #4ade80;
+  --status-soft: rgba(74, 222, 128, 0.12);
+  --grid-line: rgba(255, 255, 255, 0.032);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f6f6f3;
+  --bg-topbar: #ecece6;
+  --bg-nav: rgba(246, 246, 243, 0.9);
+  --surface: #ffffff;
+  --surface-hover: #f9f9f6;
+  --surface-elevated: #f1f1ec;
+  --border: #e0e1da;
+  --border-strong: #cbccc3;
+  --text: #111318;
+  --text-secondary: #4e5561;
+  --text-muted: #6f7682;
+  --accent: #d97706;
+  --accent-hover: #b45309;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(217, 119, 6, 0.09);
+  --accent-border: rgba(217, 119, 6, 0.38);
+  --status: #16a34a;
+  --status-soft: rgba(22, 163, 74, 0.12);
+  --grid-line: rgba(17, 19, 24, 0.045);
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+::selection {
+  background-color: rgba(245, 166, 65, 0.28);
+  color: var(--text);
+}
+
+.studio-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.globe-mask {
+  -webkit-mask-image: radial-gradient(circle at center, #000 54%, transparent 72%);
+  mask-image: radial-gradient(circle at center, #000 54%, transparent 72%);
+}
