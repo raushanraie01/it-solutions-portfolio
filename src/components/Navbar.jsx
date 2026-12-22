@@ -25,7 +25,7 @@ function Navbar() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
       {/* Top Status Micro-Bar */}
-      <div className="bg-[var(--bg-topbar)] border-b border-[var(--border)]">
+      {/* <div className="bg-[var(--bg-topbar)] border-b border-[var(--border)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-8 flex items-center justify-between font-mono text-[11px] text-[var(--text-muted)]">
           <div className="flex items-center gap-2 truncate">
             <span
@@ -40,15 +40,18 @@ function Navbar() {
           </div>
           <div className="flex items-center gap-4 shrink-0">
             <span className="hidden md:inline">
-              mon–fri <span className="text-[var(--text-secondary)]">9am–6pm</span>
+              mon–fri{" "}
+              <span className="text-[var(--text-secondary)]">9am–6pm</span>
             </span>
             <span>
               operating{" "}
-              <span className="text-[var(--text-secondary)]">remote · india</span>
+              <span className="text-[var(--text-secondary)]">
+                remote · india
+              </span>
             </span>
           </div>
         </div>
-      </div>
+      </div> */}
 
       {/* Main Navigation Bar */}
       <nav className="bg-[var(--bg-nav)] backdrop-blur-md border-b border-[var(--border)]">
@@ -59,17 +62,17 @@ function Navbar() {
               onClick={() => handleNav("hero")}
               className="flex items-center gap-2.5 cursor-pointer group outline-none"
             >
-              <span className="w-8 h-8 rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] flex items-center justify-center overflow-hidden shrink-0">
+              <span className="w-10 h-10 flex items-center justify-center overflow-hidden shrink-0">
                 <img
                   src="https://res.cloudinary.com/dqawto0z4/image/upload/v1767691631/logo_crop_vjfjnf.png"
                   alt="Dhilabs Logo"
-                  className="w-7 h-7 object-contain"
+                  className="w-9 h-9 object-contain"
                 />
               </span>
-              <span className="font-display text-lg font-bold tracking-tight text-[var(--text)] group-hover:text-[var(--accent)] transition-colors whitespace-nowrap">
+              <span className="font-display text-lg font-bold tracking-tight text-(--text) group-hover:text-(--accent) transition-colors whitespace-nowrap">
                 Dhilabs
               </span>
-              <span className="hidden sm:inline font-mono text-xs text-[var(--text-muted)] whitespace-nowrap">
+              <span className="hidden sm:inline font-mono text-xs text-(--text-muted) whitespace-nowrap">
                 / solutions
               </span>
             </button>
@@ -80,7 +83,7 @@ function Navbar() {
                 <button
                   key={item.id}
                   onClick={() => handleNav(item.id)}
-                  className="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text)] transition-colors cursor-pointer"
+                  className="text-sm font-medium text-(--text-secondary) hover:text-(--text) transition-colors cursor-pointer"
                 >
                   {item.label}
                 </button>
@@ -89,13 +92,13 @@ function Navbar() {
 
             {/* Right Actions */}
             <div className="hidden md:flex items-center gap-3">
-              <Button ariaLabel="Toggle theme">
+              {/* <Button ariaLabel="Toggle theme">
                 {theme ? (
                   <Sun className="h-4 w-4" />
                 ) : (
                   <Moon className="h-4 w-4" />
                 )}
-              </Button>
+              </Button> */}
               <Button navigate={navigateToSection}>
                 Get a Quote
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -114,7 +117,7 @@ function Navbar() {
               <button
                 onClick={() => setOpen(!open)}
                 aria-label="Toggle menu"
-                className="w-9 h-9 rounded-md border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center text-[var(--text)] cursor-pointer"
+                className="w-9 h-9 rounded-md border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center text-(--text) cursor-pointer"
               >
                 {open ? <X size={18} /> : <Menu size={18} />}
               </button>

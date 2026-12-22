@@ -9,7 +9,7 @@ import AboutUs from "./components/AboutUs";
 import OurProcess from "./components/OurProcess";
 import ContactSection from "./components/ContactSection";
 import TechnologyStack from "./components/TechnologyStack";
-import LeadershipSection from "./components/LeadershipSection.jsx";
+import { isProjectsPage } from "./assets/data";
 import ThemeProvider from "./components/ThemeProvider.jsx";
 import Testimonials from "./components/Testimonials.jsx";
 
@@ -29,18 +29,23 @@ function App() {
     <ThemeProvider>
       <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
         <Navbar />
-        <main>
-          <HeroSection />
-          <ServiceCard />
-          <TechnologyStack />
-          <AdditionBenefits />
-          <SolutionCard />
-          <Testimonials />
-          <AboutUs />
-          <OurProcess />
-          <LeadershipSection />
-          <ContactSection />
-        </main>
+        {isProjectsPage ? (
+          <main>
+            <SolutionCard expanded />
+          </main>
+        ) : (
+          <main>
+            <HeroSection />
+            <ServiceCard />
+            <TechnologyStack />
+            <AdditionBenefits />
+            <SolutionCard />
+            <Testimonials />
+            <AboutUs />
+            <OurProcess />
+            <ContactSection />
+          </main>
+        )}
         <Footer />
       </div>
     </ThemeProvider>

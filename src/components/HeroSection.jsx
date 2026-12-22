@@ -11,7 +11,7 @@ const HeroSection = () => {
   return (
     <section
       id="hero"
-      className="relative pt-24 min-h-screen flex items-center overflow-hidden bg-[var(--bg)] border-b border-[var(--border)]"
+      className="relative pt-4 min-h-screen flex items-center overflow-hidden bg-(--bg) border-b border-(--border)"
     >
       {/* Subtle architectural grid background */}
       <div
@@ -61,8 +61,7 @@ const HeroSection = () => {
               transition={{ duration: 0.65, delay: 0.1 }}
             >
               Transform Your <br />
-              <span className="text-[var(--accent)]">Business</span> with{" "}
-              <br />
+              <span className="text-[var(--accent)]">Business</span> with <br />
               Cutting-Edge <br />
               <span className="text-[var(--accent)]">Technology</span>
               <span className="text-[var(--text)]">.</span>
