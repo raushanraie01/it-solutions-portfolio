@@ -1,44 +1,40 @@
 import { Mail, Phone, Clock, Send } from "lucide-react";
-import React from "react";
-import { sendEmail } from "../utils/sendEmail.js";
+import { useState } from "react";
 import { FaInstagram, FaLinkedinIn, FaGithub } from "react-icons/fa";
 
 const inputClasses =
   "w-full bg-[var(--surface-elevated)] text-[var(--text)] placeholder:text-[var(--text-muted)] px-4 py-3.5 rounded-md border border-[var(--border-strong)] outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)] transition-colors text-sm";
 
 export default function ContactSection() {
-  const handleSubmitForm = async (e) => {
-    e.preventDefault();
+  const [sending, setSending] = useState(false);
 
-    const form = e.target;
-    const formData = new FormData(form);
-    const fullName = formData.get("fullName");
-    const email = formData.get("email");
-    const projectDetails = formData.get("projectDetails");
+  const handleSubmitForm = async (event) => {
+    event.preventDefault();
+    if (sending) return;
 
-    if (!fullName || !email || !projectDetails) {
-      alert("Please fill in all required fields.");
+    const form = event.currentTarget;
+    const fields = Object.fromEntries(new FormData(form));
+    if (!fields.fullName.trim() || !fields.projectDetails.trim()) {
+      alert("Please enter your name and project details.");
       return;
     }
 
-    if (
-      !(
-        email.includes("@") &&
-        email.includes(".") &&
-        email.lastIndexOf(".") > email.lastIndexOf("@")
-      )
-    ) {
-      alert("Email should be valid, Ex.- abc@gmail.com");
-      return;
-    }
-
+    setSending(true);
     try {
-      await sendEmail(form);
-      alert("Thank you for reaching out! We will contact you soon.");
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(fields),
+      });
+      if (!response.ok || (await response.json()).success !== true) {
+        throw new Error("Contact submission failed");
+      }
       form.reset();
-    } catch (error) {
-      console.error("Email send error:", error);
-      alert("Something went wrong. Please try again later.");
+      alert("Thank you for reaching out! We will contact you soon.");
+    } catch {
+      alert("Could not send your message. Please try again or email dhilabs82@gmail.com.");
+    } finally {
+      setSending(false);
     }
   };
 
@@ -88,12 +84,16 @@ export default function ContactSection() {
               <form onSubmit={handleSubmitForm} className="space-y-4">
                 <input
                   name="fullName"
+                  maxLength={100}
+                  required
                   placeholder="Full Name *"
                   className={inputClasses}
                 />
 
                 <input
                   name="email"
+                  maxLength={254}
+                  required
                   type="email"
                   placeholder="Email Address *"
                   className={inputClasses}
@@ -101,12 +101,13 @@ export default function ContactSection() {
 
                 <input
                   name="companyName"
+                  maxLength={150}
                   placeholder="Company / Organization"
                   className={inputClasses}
                 />
 
                 <select name="service" className={inputClasses}>
-                  <option>Select a service...</option>
+                  <option value="">Select a service...</option>
                   <option>Web Development</option>
                   <option>App Development</option>
                   <option>Digital Marketing</option>
@@ -117,6 +118,8 @@ export default function ContactSection() {
 
                 <textarea
                   name="projectDetails"
+                  maxLength={5000}
+                  required
                   rows="5"
                   placeholder="Please describe your project, goals, and any specific requirements..."
                   className={`${inputClasses} resize-none`}
@@ -124,9 +127,10 @@ export default function ContactSection() {
 
                 <button
                   type="submit"
+                  disabled={sending}
                   className="w-full py-3.5 rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] font-semibold text-sm flex items-center justify-center gap-2.5 transition-colors cursor-pointer"
                 >
-                  Send Message
+                  {sending ? "Sending..." : "Send Message"}
                   <Send size={15} />
                 </button>
               </form>
