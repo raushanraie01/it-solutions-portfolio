@@ -45,10 +45,10 @@ const HeroSection = () => {
             transition={{ duration: 0.65, ease: "easeOut" }}
           >
             {/* Monospace Eyebrow Breadcrumb */}
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-[var(--text-muted)] mb-8">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-(--text-muted) mb-8">
               <span>dhilabs · solutions</span>
               <span className="opacity-40">/</span>
-              <span className="text-[var(--text-secondary)]">
+              <span className="text-(--text-secondary)">
                 Innovative Dhilabs Solutions
               </span>
             </div>

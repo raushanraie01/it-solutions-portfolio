@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { solutions } from "../assets/data";
 import defaultSolutionImage from "../assets/images/Neon AI Knowledge Network.png";
 
+
 const SolutionCard = ({ expanded = false }) => {
   const Heading = expanded ? "h1" : "h2";
   return (
